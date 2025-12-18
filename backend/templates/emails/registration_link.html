@@ -1,0 +1,4 @@
+Привет, {{ user.username }}!
+
+Пожалуйста, подтвердите ваш Email, перейдя по ссылке:
+http://{{ domain }}{% url 'users:registration_confirm' uidb64=uidb64 token=token %}

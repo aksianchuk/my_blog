@@ -1,0 +1,8 @@
+__pycache__/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+media/
+.coverage
+.idea/
+.env

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="text-center mb-4">
+        <p class="mb-3">Регистрация прошла успешно.</p>
+        <p>Проверьте вашу почту, чтобы подтвердить Email.</p>
+        <a href="{% url 'users:login' %}" class="btn btn-outline-primary">Войти</a>
+    </div>
+{% endblock %}

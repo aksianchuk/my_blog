@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}
+    404 Страница не найдена
+{% endblock %}
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-lg-8 text-center mb-4">
+            <h1>404</h1>
+            <h3>Страница не найдена</h3>
+            <p>Извините, страница, которую вы ищете, не существует или была удалена.</p>
+            <a class="btn btn-primary" href="{% url 'blog:index' %}">Вернуться на главную</a>
+        </div>
+    </div>
+{% endblock %}

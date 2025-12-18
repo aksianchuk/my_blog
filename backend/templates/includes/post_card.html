@@ -1,0 +1,27 @@
+{% if post.image %}
+    <a href="{% url 'blog:detail_post' post.id %}">
+        <img class="card-img-top" src="{{ post.image.url }}" alt="">
+    </a>
+{% endif %}
+<div class="card-body">
+    {% if post.is_hidden %}
+        <p class="text-danger">Пост скрыт</p>
+    {% endif %}
+    <div class="small text-muted">
+        <a href="{% url 'blog:profile' post.author.username %}" class="fw-semibold text-decoration-none">
+            @{{ post.author.username }}
+        </a> &middot;
+        <time datetime="{{ post.pub_date|date:DATETIME_ISO_FORMAT }}">{{ post.pub_date|date:DATE_FORMAT }}</time>
+    </div>
+    <h2 class="card-title h4 mt-2">{{ post.title }}</h2>
+    <p class="card-text">{{ post.text|truncatewords:15 }}</p>
+    <div class="mb-3">
+        {% include "includes/category_link.html" %}
+    </div>
+    <a class="btn btn-primary me-2" href="{% url 'blog:detail_post' post.id %}">
+        Читать далее
+    </a>
+    <a class="btn btn-outline-secondary" href="{% url 'blog:detail_post' post.id %}#comments">
+        Комментарии ({{ post.comment_count }})
+    </a>
+</div>

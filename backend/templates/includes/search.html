@@ -1,0 +1,9 @@
+<div class="card-header fw-semibold bg-light">Поиск</div>
+<div class="card-body">
+    <form id="search-form" method="get" action="{% url 'blog:search' %}" class="d-flex">
+        <label for="search-input" class="visually-hidden">Поиск по сайту</label>
+        <input id="search-input" class="form-control me-2" type="text" name="q" placeholder="Поиск по сайту..."
+               required>
+        <button class="btn btn-primary" type="submit">Поиск</button>
+    </form>
+</div>

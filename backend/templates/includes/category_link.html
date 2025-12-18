@@ -1,0 +1,4 @@
+{% if post.category %}
+    <a class="badge bg-light text-secondary border text-decoration-none"
+       href="{% url 'blog:category_posts' post.category.slug %}">{{ post.category.title }}</a>
+{% endif %}

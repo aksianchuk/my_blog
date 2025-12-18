@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+{% block title %}
+    {% if '/edit/' in request.path %}
+        Редактирование поста
+    {% elif "/delete/" in request.path %}
+        Удаление поста
+    {% else %}
+        Создание поста
+    {% endif %}
+{% endblock %}
+{% block content %}
+    <div class="col d-flex justify-content-center mb-4">
+        <div class="card" style="width: 45rem;">
+            <div class="card-header">
+                {% if '/edit/' in request.path %}
+                    Редактирование поста
+                {% elif '/delete/' in request.path %}
+                    Удаление поста
+                {% else %}
+                    Создание поста
+                {% endif %}
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {% if not '/delete/' in request.path %}
+                        {% bootstrap_form form %}
+                    {% else %}
+                        <article>
+                            {% if form.instance.image %}
+                                <a href="{{ form.instance.image.url }}" target="_blank">
+                                    <img class="border-3 rounded img-fluid img-thumbnail mb-2"
+                                         src="{{ form.instance.image.url }}">
+                                </a>
+                            {% endif %}
+                            <p>{{ form.instance.pub_date|date:DATE_FORMAT }}<br>
+                            <h3>{{ form.instance.title }}</h3>
+                            <p>{{ form.instance.text|linebreaksbr }}</p>
+                        </article>
+                    {% endif %}
+                    <div class="mt-2 text-center">
+                        {% if '/edit/' in request.path %}
+                            {% bootstrap_button button_type="submit" content="Редактировать" %}
+                        {% elif "/delete/" in request.path %}
+                            {% bootstrap_button button_type="submit" content="Удалить" %}
+                        {% else %}
+                            {% bootstrap_button button_type="submit" content="Создать" %}
+                        {% endif %}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

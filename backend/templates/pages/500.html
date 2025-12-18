@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}
+    500 Внутренняя ошибка сервера
+{% endblock %}
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-lg-8 text-center mb-4">
+            <h1>500</h1>
+            <h3>Внутренняя ошибка сервера</h3>
+            <p>Произошла непредвиденная ошибка. Мы уже работаем над её устранением.</p>
+            <a class="btn btn-primary" href="{% url 'blog:index' %}">Вернуться на главную</a>
+        </div>
+    </div>
+{% endblock %}

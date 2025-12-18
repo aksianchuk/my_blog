@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+{% block title %}
+    Войти
+{% endblock %}
+{% block content %}
+    {% if next %}
+        {% if user.is_authenticated %}
+            <p class="text-center">
+                У вашего аккаунта нет доступа к этой странице.
+                Чтобы продолжить, войдите в аккаунт,
+                у которого есть доступ.
+            </p>
+        {% else %}
+            <p class="text-center">
+                Пожалуйста, войдите, чтобы просматривать эту страницу
+            </p>
+        {% endif %}
+    {% endif %}
+    {% if user.is_authenticated %}
+        <p class="text-center">Вы уже авторизованы как <strong>@{{ user.username }}</strong></p>
+    {% else %}
+        <div class="col d-flex justify-content-center mb-4">
+            <div class="card" style="width: 30rem;">
+                <div class="card-header">
+                    Войти
+                </div>
+                <div class="card-body">
+                    <form method="post" action="{% url 'users:login' %}">
+                        {% csrf_token %}
+                        {% bootstrap_form form %}
+                        <input type="hidden" name="next" value="{{ next }}">
+                        <div class="text-center">
+                            {% bootstrap_button button_type="submit" content="Войти" %}
+                        </div>
+                    </form>
+                    <div class="mt-2 text-center">
+                        <a href="{% url 'users:password_reset' %}">Забыли пароль?</a>
+                    </div>
+                    <div class="mt-4 text-center">
+                        Нет аккаунта?
+                        <a href="{% url 'users:registration' %}">Зарегистрироваться</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

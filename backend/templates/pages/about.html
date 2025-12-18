@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}
+    Об авторе
+{% endblock %}
+{% block content %}
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <article class="card mb-4">
+                        <div class="card-header">Об авторе</div>
+                        <div class="card-body">
+                            <p class="card-text">
+                                Привет! Меня зовут Никита, я Python-разработчик и автор этого блога.<br>
+                                <br>
+                                В этом блоге я делюсь своими заметками, проектами и полезными материалами, которые
+                                помогают мне расти как разработчику.<br>
+                                Моя цель - писать просто о сложном и вдохновлять других учиться программировать.<br>
+                                <br>
+                                С радостью отвечу на ваши вопросы в комментариях!
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+        <aside class="col-lg-4">
+            <div class="card mb-4">
+                {% include "includes/categories.html" %}
+            </div>
+            <div class="card mb-4">
+                {% include "includes/search.html" %}
+            </div>
+        </aside>
+    </div>
+{% endblock %}

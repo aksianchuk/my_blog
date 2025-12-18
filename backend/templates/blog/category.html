@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}
+    Посты в категории {{ category.title }}
+{% endblock %}
+{% block content %}
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="py-4 mb-4 border-bottom border-top">
+                <div class="container text-center">
+                    <h1 class="fw-bold mb-1">{{ category.title }}</h1>
+                    <p class="col-6 offset-3 lead text-center">{{ category.description }}</p>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    {% if page_obj.object_list %}
+                        {% for post in page_obj %}
+                            <article class="card mb-4">
+                                {% include "includes/post_card.html" %}
+                            </article>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center py-4">
+                            <h5 class="text-muted">Нет постов</h5>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% if page_obj.object_list %}
+                {% include "includes/paginator.html" %}
+            {% endif %}
+        </div>
+        <aside class="col-lg-4">
+            <div class="card mb-4">
+                {% include "includes/categories.html" %}
+            </div>
+            <div class="card mb-4">
+                {% include "includes/search.html" %}
+            </div>
+        </aside>
+    </div>
+{% endblock %}

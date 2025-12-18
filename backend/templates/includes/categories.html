@@ -1,0 +1,12 @@
+<div class="card-header fw-semibold bg-light">Категории</div>
+<div class="card-body py-3">
+    <ul class="list-unstyled mb-0">
+        {% for category in categories %}
+            <li class="mb-1">
+                <a href="{% url 'blog:category_posts' category.slug %}">{{ category.title }}</a>
+            </li>
+        {% empty %}
+            <li class="text-muted">Нет категорий</li>
+        {% endfor %}
+    </ul>
+</div>

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}
+    Поиск
+{% endblock %}
+{% block content %}
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="row justify-content-center mb-4">
+                <div class="col-lg-10">
+                    <form id="search-form" method="get" action="{% url 'blog:search' %}" class="d-flex">
+                        <label for="search-input" class="visually-hidden">Поиск по сайту</label>
+                        <input type="text" id="search-input" name="q" class="form-control me-2"
+                               value="{{ request.GET.q|default:'' }}" placeholder="Введите запрос...">
+                        <button type="submit" class="btn btn-primary">Поиск</button>
+                    </form>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    {% if request.GET.q %}
+                        {% if page_obj.object_list %}
+                            {% for post in page_obj %}
+                                <article class="card mb-4">
+                                    {% include "includes/post_card.html" %}
+                                </article>
+                            {% endfor %}
+                        {% else %}
+                            <p>Ничего не найдено.</p>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+            {% if page_obj.object_list %}
+                {% include "includes/paginator.html" %}
+            {% endif %}
+        </div>
+        <aside class="col-lg-4">
+            <div class="card mb-4">
+                {% include "includes/categories.html" %}
+            </div>
+            <div class="card mb-4">
+                {% include "includes/search.html" %}
+            </div>
+        </aside>
+    </div>
+{% endblock %}

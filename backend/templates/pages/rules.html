@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}
+    Правила
+{% endblock %}
+{% block content %}
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <article class="card mb-4">
+                        <div class="card-header">Правила</div>
+                        <div class="card-body">
+                            <ol class="card-text">
+                                <li><strong>Уважайте других.</strong> Не используйте оскорбления, угрозы или
+                                    дискриминацию по любому признаку;
+                                </li>
+                                <li><strong>Без спама и рекламы.</strong> Запрещена реклама и ссылки на сторонние
+                                    ресурсы не соответствующие теме поста;
+                                </li>
+                                <li><strong>Оставайтесь в теме.</strong> Комментарии должны соответствовать теме поста;
+                                </li>
+                                <li><strong>Без личной информации.</strong> Не разглашайте адреса, телефоны, паспорта и
+                                    другие персональные данные — свои или чужие;
+                                </li>
+                                <li><strong>Конструктивная критика.</strong> Критика приветствуется, но избегайте
+                                    оскорблений и тонов, мешающих диалогу;
+                                </li>
+                                <li><strong>Модерация.</strong> Администрация оставляет за собой право редактировать,
+                                    скрывать или удалять материалы, нарушающие правила;
+                                </li>
+                                <li><strong>Ответственность.</strong> Пользователь отвечает за содержание своих
+                                    комментариев.
+                                </li>
+                            </ol>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+        <aside class="col-lg-4">
+            <div class="card mb-4">
+                {% include "includes/categories.html" %}
+            </div>
+            <div class="card mb-4">
+                {% include "includes/search.html" %}
+            </div>
+        </aside>
+    </div>
+{% endblock %}

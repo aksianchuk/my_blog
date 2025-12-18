@@ -1,0 +1,4 @@
+Привет, {{ user.username }}!
+
+Пожалуйста, подтвердите ваш новый Email, перейдя по ссылке:
+http://{{ domain }}{% url 'users:email_change_confirm' uidb64=uidb64 token=token %}
